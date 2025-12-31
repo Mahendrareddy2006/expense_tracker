@@ -5,6 +5,13 @@ class MainShell extends StatelessWidget {
   final Widget child;
   const MainShell({super.key, required this.child});
 
+  Color _iconColor(BuildContext context, String route) {
+    final location = GoRouterState.of(context).matchedLocation;
+    return location == route
+        ? const Color(0xFF3A8F87)
+        : Colors.grey;
+  }
+
   void _showAddMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -17,25 +24,28 @@ class MainShell extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.15), blurRadius: 12),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 12,
+              ),
             ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: const Text('Add Expense'),
+                title: const Text('Add Expense'),
                 onTap: () {
                   Navigator.pop(context);
-                  context.push('/add-expense');
+                  context.go('/add-expense');
                 },
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Text('Add Income'),
+                title: const Text('Add Income'),
                 onTap: () {
                   Navigator.pop(context);
-                  context.push('/add-income');
+                  context.go('/add-income');
                 },
               ),
             ],
@@ -50,7 +60,6 @@ class MainShell extends StatelessWidget {
     return Scaffold(
       body: child,
 
-      
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xFF3A8F87),
@@ -58,7 +67,6 @@ class MainShell extends StatelessWidget {
         child: const Icon(Icons.add),
       ),
 
-      
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
         notchMargin: 8,
@@ -68,20 +76,32 @@ class MainShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               IconButton(
-                icon: const Icon(Icons.home),
+                icon: Icon(
+                  Icons.home,
+                  color: _iconColor(context, '/'),
+                ),
                 onPressed: () => context.go('/'),
               ),
               IconButton(
-                icon: const Icon(Icons.bar_chart),
+                icon: Icon(
+                  Icons.bar_chart,
+                  color: _iconColor(context, '/graph'),
+                ),
                 onPressed: () => context.go('/graph'),
               ),
-              const SizedBox(width: 48), 
+              const SizedBox(width: 48),
               IconButton(
-                icon: const Icon(Icons.credit_card),
+                icon: Icon(
+                  Icons.credit_card,
+                  color: _iconColor(context, '/cards'),
+                ),
                 onPressed: () => context.go('/cards'),
               ),
               IconButton(
-                icon: const Icon(Icons.person),
+                icon: Icon(
+                  Icons.person,
+                  color: _iconColor(context, '/profile'),
+                ),
                 onPressed: () => context.go('/profile'),
               ),
             ],
